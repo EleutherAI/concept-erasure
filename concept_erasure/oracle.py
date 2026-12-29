@@ -56,7 +56,7 @@ class OracleFitter:
 
     @classmethod
     def fit(cls, x: Tensor, z: Tensor, **kwargs) -> "OracleFitter":
-        """Convenience method to fit a OracleFitter on data and return it."""
+        """Convenience method to fit an OracleFitter on data and return it."""
         n, d = x.shape
         _, k = z.reshape(n, -1).shape
 
@@ -73,7 +73,7 @@ class OracleFitter:
         shrinkage: bool = False,
         svd_tol: float = 0.01,
     ):
-        """Initialize a `OracleFitter`.
+        """Initialize an `OracleFitter`.
 
         Args:
             x_dim: Dimensionality of the representation.
@@ -81,7 +81,7 @@ class OracleFitter:
             method: Type of projection matrix to use.
             device: Device to put the statistics on.
             dtype: Data type to use for the statistics.
-            shrinkage: Whether to use shrinkage to estimate the covariance matrix of X.
+            shrinkage: Whether to use shrinkage to estimate the covariance matrix of Z.
             svd_tol: Threshold for singular values of the covariance matrix of Z.
         """
         super().__init__()
@@ -139,10 +139,10 @@ class OracleFitter:
     @property
     def sigma_zz(self) -> Tensor:
         """The covariance matrix of Z."""
-        assert self.n > 1, "Call update() before accessing sigma_xx"
+        assert self.n > 1, "Call update() before accessing sigma_zz"
         assert (
             self.sigma_zz_ is not None
-        ), "Covariance statistics are not being tracked for X"
+        ), "Covariance statistics are not being tracked for Z"
 
         # Accumulated numerical error may cause this to be slightly non-symmetric
         S_hat = (self.sigma_zz_ + self.sigma_zz_.mH) / 2
