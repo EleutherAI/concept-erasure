@@ -91,7 +91,7 @@ class QuadraticFitter:
 
     @classmethod
     def fit(cls, x: Tensor, z: Tensor, **kwargs) -> "QuadraticFitter":
-        """Convenience method to fit a OracleFitter on data and return it."""
+        """Convenience method to fit a QuadraticFitter on data and return it."""
         d = x.shape[-1]
         k = int(z.max()) + 1  # Number of classes
 
